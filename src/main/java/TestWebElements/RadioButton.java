@@ -1,0 +1,32 @@
+package TestWebElements;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Test;
+
+public class RadioButton {
+
+    WebDriver driver;
+
+
+    @BeforeTest
+
+    public void setup() {
+        //WebDriver Initialization
+        WebDriverManager.chromedriver().setup();
+        driver = new ChromeDriver();
+        driver.get("https://trytestingthis.netlify.app/");
+        driver.manage().window().maximize();
+    }
+
+    @Test(description = "Select the radio button")
+
+    public void radiobutton(){
+        WebElement rbutton= driver.findElement(By.id("female"));
+        rbutton.click();
+    }
+}
